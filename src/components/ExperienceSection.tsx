@@ -1,6 +1,7 @@
 import { ArrowUpRight, BadgeCheck, Check, GraduationCap } from 'lucide-react';
 import { copy, type Locale } from '../data/content';
-import { Reveal, SpotlightCard } from './Reveal';
+import { SectionHeader } from './SectionHeader';
+import { SpotlightCard } from './Reveal';
 
 interface ExperienceSectionProps {
   lang: Locale;
@@ -8,145 +9,136 @@ interface ExperienceSectionProps {
 
 export function ExperienceSection({ lang }: ExperienceSectionProps) {
   return (
-    <section
-      id="experience"
-      className="border-b border-[#E4E2DC] bg-[#ECEAE3]/45 py-16 lg:py-24 dark:border-[#262A2D] dark:bg-[#121416]"
-    >
-      <div className="mx-auto max-w-[1200px] px-6 lg:px-10">
-        <Reveal>
-          <p className="mb-3 text-xs font-semibold tracking-wide text-[#C2410C] dark:text-[#FF9E6D]">
-            {copy.experienceLabel[lang]}
-          </p>
-          <h2 className="text-3xl font-bold tracking-tight text-[#14171A] sm:text-4xl dark:text-[#F4F1EA]">
-            {copy.experienceTitle[lang]}
-          </h2>
-        </Reveal>
+    <section id="experience" className="section section--alt">
+      <div className="wrap">
+        <SectionHeader
+          label={copy.experienceLabel[lang]}
+          title={copy.experienceTitle[lang]}
+          intro={copy.jobLead[lang]}
+        />
 
-        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Chronological Roles */}
-          <div className="space-y-6 lg:col-span-8">
-            <Reveal delay={0.05}>
-              <SpotlightCard className="rounded-2xl border border-[#E4E2DC] bg-[#FFFFFF] p-6 sm:p-7 dark:border-[#262A2D] dark:bg-[#15181A]">
-                <div className="relative z-10">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 lg:grid-cols-12 lg:gap-6">
+          <div className="relative space-y-4 lg:col-span-8 lg:space-y-5 lg:ps-7">
+            <div
+              aria-hidden="true"
+              className="absolute inset-y-3 start-0 hidden w-px bg-[var(--border)] lg:block"
+            />
+            <div
+              aria-hidden="true"
+              data-rail
+              className="absolute inset-y-3 start-0 hidden w-px bg-[var(--accent)] lg:block"
+            />
+            <SpotlightCard className="card p-5 sm:p-7" reveal>
+              <div className="relative z-10">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="flex items-start gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-[var(--r-md)] bg-[var(--accent-wash)] font-mono-tech text-[11px] font-bold text-[var(--accent-text)]"
+                    >
+                      01
+                    </span>
                     <div>
-                      <h3 className="text-lg font-bold text-[#14171A] dark:text-[#F4F1EA]">
+                      <h3 className="text-lg font-bold leading-tight text-[var(--ink)]">
                         {copy.job[lang]}
                       </h3>
-                      <p className="text-sm font-medium text-[#C2410C] dark:text-[#FF9E6D]">
+                      <p className="mt-0.5 text-sm font-medium text-[var(--accent-text)]">
                         {copy.company[lang]}
                       </p>
                     </div>
-                    <span className="font-mono-tech text-xs text-[#596066] dark:text-[#A8AEB2]">
-                      {copy.jobDate[lang]}
-                    </span>
                   </div>
-
-                  <p className="mt-4 text-sm leading-[1.8] text-[#596066] dark:text-[#A8AEB2]">
-                    {copy.jobLead[lang]}
-                  </p>
-
-                  <ul className="mt-4 space-y-2.5 border-t border-[#E4E2DC]/80 pt-4 dark:border-[#262A2D]/80">
-                    {copy.jobBullets.map((b) => (
-                      <li
-                        key={b.en}
-                        className="flex items-start gap-2.5 text-sm leading-relaxed text-[#14171A] dark:text-[#F4F1EA]/90"
-                      >
-                        <Check
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#C2410C] dark:text-[#FF9E6D]"
-                          aria-hidden="true"
-                        />
-                        <span>{b[lang]}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <p dir="ltr" className="mt-5 font-mono-tech text-xs text-[#596066] dark:text-[#A8AEB2]">
-                    C# · Blazor · ASP.NET Core · Python · YOLOv8 · SQL Server
-                  </p>
+                  <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 font-mono-tech text-[10px] text-[var(--muted)]">
+                    {copy.jobDate[lang]}
+                  </span>
                 </div>
-              </SpotlightCard>
-            </Reveal>
 
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-              <Reveal delay={0.1}>
-                <SpotlightCard className="flex h-full flex-col justify-between rounded-2xl border border-[#E4E2DC] bg-[#FFFFFF] p-6 dark:border-[#262A2D] dark:bg-[#15181A]">
-                  <div className="relative z-10">
-                    <span className="font-mono-tech text-xs text-[#C2410C] dark:text-[#FF9E6D]">
-                      {copy.indDate[lang]}
-                    </span>
-                    <h3 className="mt-1.5 text-base font-bold text-[#14171A] dark:text-[#F4F1EA]">
-                      {copy.indTitle[lang]}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-[1.75] text-[#596066] dark:text-[#A8AEB2]">
-                      {copy.indBody[lang]}
-                    </p>
-                  </div>
+                <ul className="mt-5 space-y-2.5 border-t border-[var(--border)] pt-4">
+                  {copy.jobBullets.map((bullet) => (
+                    <li
+                      key={bullet.en}
+                      className="flex items-start gap-2.5 text-[13px] leading-relaxed text-[var(--ink-soft)]"
+                    >
+                      <Check
+                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-text)]"
+                        aria-hidden="true"
+                      />
+                      <span>{bullet[lang]}</span>
+                    </li>
+                  ))}
+                </ul>
 
-                  <a
-                    href="#work"
-                    className="relative z-10 mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#C2410C] hover:underline dark:text-[#FF9E6D]"
-                  >
+                <p dir="ltr" className="mt-5 font-mono-tech text-[11px] text-[var(--muted)]">
+                  C# · Blazor · ASP.NET Core · Python · YOLOv8 · SQL Server
+                </p>
+              </div>
+            </SpotlightCard>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+              <SpotlightCard className="card flex h-full flex-col p-5" reveal>
+                <div className="relative z-10 flex flex-1 flex-col">
+                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[var(--accent-text)]">
+                    {copy.indDate[lang]}
+                  </span>
+                  <h3 className="mt-2 text-base font-bold leading-snug text-[var(--ink)]">
+                    {copy.indTitle[lang]}
+                  </h3>
+                  <p className="body-sm mt-2 flex-1">{copy.indBody[lang]}</p>
+                  <a href="#work" className="link mt-4 self-start text-[13px]">
                     <span>{copy.viewWork[lang]}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
-                </SpotlightCard>
-              </Reveal>
+                </div>
+              </SpotlightCard>
 
-              <Reveal delay={0.14}>
-                <SpotlightCard className="flex h-full flex-col justify-between rounded-2xl border border-[#E4E2DC] bg-[#FFFFFF] p-6 dark:border-[#262A2D] dark:bg-[#15181A]">
-                  <div className="relative z-10">
-                    <span className="font-mono-tech text-xs text-[#596066] dark:text-[#A8AEB2]">
-                      {copy.b2bDate[lang]}
-                    </span>
-                    <h3 className="mt-1.5 text-base font-bold text-[#14171A] dark:text-[#F4F1EA]">
-                      {copy.b2bTitle[lang]}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-[1.75] text-[#596066] dark:text-[#A8AEB2]">
-                      {copy.b2bBody[lang]}
-                    </p>
-                  </div>
-
-                  <p dir="ltr" className="relative z-10 mt-5 font-mono-tech text-xs text-[#596066] dark:text-[#A8AEB2]">
+              <SpotlightCard className="card flex h-full flex-col p-5" reveal>
+                <div className="relative z-10 flex flex-1 flex-col">
+                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">
+                    {copy.b2bDate[lang]}
+                  </span>
+                  <h3 className="mt-2 text-base font-bold leading-snug text-[var(--ink)]">
+                    {copy.b2bTitle[lang]}
+                  </h3>
+                  <p className="body-sm mt-2 flex-1">{copy.b2bBody[lang]}</p>
+                  <p dir="ltr" className="mt-4 font-mono-tech text-[11px] text-[var(--muted)]">
                     Next.js · Ant Design · REST API
                   </p>
-                </SpotlightCard>
-              </Reveal>
+                </div>
+              </SpotlightCard>
             </div>
           </div>
 
-          {/* Education & Certification */}
-          <div className="space-y-6 lg:col-span-4">
-            <Reveal delay={0.08}>
-              <SpotlightCard className="rounded-2xl border border-[#E4E2DC] bg-[#FFFFFF] p-6 dark:border-[#262A2D] dark:bg-[#15181A]">
-                <div className="relative z-10">
-                  <GraduationCap className="h-5 w-5 text-[#C2410C] dark:text-[#FF9E6D]" aria-hidden="true" />
-                  <h3 className="mt-3 text-base font-bold text-[#14171A] dark:text-[#F4F1EA]">
-                    {copy.education[lang]}
-                  </h3>
-                  <p className="mt-1.5 text-sm text-[#596066] dark:text-[#A8AEB2]">
-                    {copy.university[lang]}
-                  </p>
-                  <p className="mt-3 text-xs font-medium text-[#14171A]/80 dark:text-[#F4F1EA]/80">
-                    {copy.studying[lang]}
-                  </p>
-                </div>
-              </SpotlightCard>
-            </Reveal>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1 lg:gap-5">
+            <div data-reveal className="card p-5">
+              <GraduationCap className="h-5 w-5 text-[var(--accent-text)]" aria-hidden="true" />
+              <h3 className="mt-3 text-sm font-bold text-[var(--ink)]">{copy.education[lang]}</h3>
+              <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--muted)]">
+                {copy.university[lang]}
+              </p>
+              <p className="mt-3 border-t border-[var(--border)] pt-3 text-[11px] font-medium text-[var(--ink-soft)]">
+                {copy.studying[lang]}
+              </p>
+            </div>
 
-            <Reveal delay={0.12}>
-              <SpotlightCard className="rounded-2xl border border-[#E4E2DC] bg-[#FFFFFF] p-6 dark:border-[#262A2D] dark:bg-[#15181A]">
-                <div className="relative z-10">
-                  <BadgeCheck className="h-5 w-5 text-[#C2410C] dark:text-[#FF9E6D]" aria-hidden="true" />
-                  <h3 className="mt-3 text-base font-bold text-[#14171A] dark:text-[#F4F1EA]">
-                    {copy.certification[lang]}
-                  </h3>
-                  <p className="mt-1.5 text-sm text-[#596066] dark:text-[#A8AEB2]">
-                    {copy.certDetail[lang]}
-                  </p>
-                </div>
-              </SpotlightCard>
-            </Reveal>
+            <div data-reveal className="card p-5">
+              <BadgeCheck className="h-5 w-5 text-[var(--accent-text)]" aria-hidden="true" />
+              <h3 className="mt-3 text-sm font-bold text-[var(--ink)]">{copy.certification[lang]}</h3>
+              <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--muted)]">
+                {copy.certDetail[lang]}
+              </p>
+            </div>
+
+            <div data-reveal className="card border-dashed p-5 sm:col-span-2 lg:col-span-1">
+              <p className="font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">
+                {lang === 'fa' ? 'خلاصه' : lang === 'ja' ? 'サマリー' : 'Summary'}
+              </p>
+              <p className="mt-2 text-[13px] leading-relaxed text-[var(--ink-soft)]">
+                {lang === 'fa'
+                  ? 'سه سال ساخت نرم‌افزار عملیاتی: از رابط‌های سازمانی تا محصولات SaaS و بینایی ماشین بلادرنگ.'
+                  : lang === 'ja'
+                    ? '業務システムのUIからSaaS、リアルタイム画像認識まで、3年間にわたり本番ソフトウェアを構築。'
+                    : 'Three years shipping production software: enterprise interfaces, SaaS platforms, and real-time computer vision.'}
+              </p>
+            </div>
           </div>
         </div>
       </div>

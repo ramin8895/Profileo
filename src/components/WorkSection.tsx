@@ -1,133 +1,158 @@
-import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUpRight, CheckCircle2, Clock, PackageCheck, Search, X } from 'lucide-react';
+import { useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { motion } from 'motion/react';
+import { ArrowUpRight, Building2, ScanLine, Search, ShoppingBag, X } from 'lucide-react';
 import { copy, type Locale } from '../data/content';
-import { projects, type Project, type ProjectCategory, type ProjectStatus } from '../data/projects';
+import { projects, type Project, type ProjectCategory } from '../data/projects';
+import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from '../lib/gsap';
 import { ProjectVisual } from './ProjectVisual';
-import { Reveal, SpotlightCard } from './Reveal';
+import { SectionHeader } from './SectionHeader';
 
 interface WorkSectionProps {
   lang: Locale;
   category: 'all' | ProjectCategory;
-  onChangeCategory: (cat: 'all' | ProjectCategory) => void;
+  onChangeCategory: (category: 'all' | ProjectCategory) => void;
   searchQuery: string;
-  onChangeSearch: (q: string) => void;
+  onChangeSearch: (query: string) => void;
   activeTech: string | null;
   onClearTech: () => void;
   onSelectProject: (project: Project) => void;
 }
 
-function StatusLabel({ status, lang }: { status: ProjectStatus; lang: Locale }) {
-  const Icon =
-    status === 'live' ? CheckCircle2 : status === 'development' ? Clock : PackageCheck;
-  const colorClass =
-    status === 'live'
-      ? 'text-emerald-700 dark:text-emerald-400'
-      : status === 'development'
-        ? 'text-amber-700 dark:text-amber-400'
-        : 'text-[#596066] dark:text-[#A8AEB2]';
+const STATUS_KEY = {
+  live: 'live',
+  development: 'development',
+  delivered: 'delivered',
+} as const;
 
-  return (
-    <span className={`inline-flex items-center gap-1.5 text-xs font-medium ${colorClass}`}>
-      <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-      <span>{copy[status][lang]}</span>
-    </span>
-  );
+const PREVIEW_WIDTH = 320;
+const PREVIEW_HEIGHT = 200;
+
+const CATEGORY_ICON = {
+  saas: ShoppingBag,
+  enterprise: Building2,
+  ai: ScanLine,
+} as const;
+
+interface ProjectRowProps {
+  project: Project;
+  index: number;
+  lang: Locale;
+  onHover: () => void;
+  onLeave: () => void;
+  onMove: (event: ReactPointerEvent<HTMLElement>) => void;
+  onSelect: () => void;
 }
 
-function ProjectCard({
-  project,
-  lang,
-  featured = false,
-  onSelectProject,
-}: {
-  project: Project;
-  lang: Locale;
-  featured?: boolean;
-  onSelectProject: (project: Project) => void;
-}) {
-  const globalIndex = projects.findIndex((p) => p.slug === project.slug) + 1;
+function ProjectRow({ project, index, lang, onHover, onLeave, onMove, onSelect }: ProjectRowProps) {
+  const CategoryIcon = CATEGORY_ICON[project.category];
+  const stack = project.stack;
 
   return (
-    <motion.article
-      layout
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.98 }}
-      whileHover={{ y: -4 }}
-      transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-      className="h-full"
+    <article
+      onPointerEnter={onHover}
+      onPointerLeave={onLeave}
+      onPointerMove={onMove}
+      className="group relative border-t border-[var(--border)] transition-colors duration-200 hover:bg-[var(--accent-wash)] focus-within:bg-[var(--accent-wash)]"
     >
-      <SpotlightCard className="group flex h-full flex-col justify-between rounded-2xl border border-[#E4E2DC] bg-[#FFFFFF] p-5 transition-colors duration-150 hover:border-[#C2410C]/60 hover:shadow-md sm:p-6 dark:border-[#262A2D] dark:bg-[#15181A] dark:hover:border-[#FF9E6D]/50">
-        <div className="relative z-10">
-          {project.category !== 'enterprise' && (
-            <div className="mb-5">
-              <ProjectVisual slug={project.slug} />
-            </div>
-          )}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 start-0 w-[2px] origin-top scale-y-0 bg-[var(--accent)] transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-y-100 group-focus-within:scale-y-100"
+      />
+      <button
+        type="button"
+        onClick={onSelect}
+        aria-label={`${copy.details[lang]}: ${project.title[lang]}`}
+        className="absolute inset-0 z-10 focus-visible:outline-offset-[-3px]"
+      />
 
-          {/* Clean Unboxed Metadata Row */}
-          <div className="flex items-center justify-between gap-2 text-xs text-[#596066] dark:text-[#A8AEB2]">
-            <span>
-              {copy[project.category][lang]}
-              <span aria-hidden="true" className="mx-1.5">·</span>
-              <span dir="ltr" className="tabular-nums">{project.year}</span>
-            </span>
-            <StatusLabel status={project.status} lang={lang} />
-          </div>
+      <div className="flex items-center gap-3 py-3.5 sm:gap-5 sm:py-4">
+        <span className="hidden w-6 shrink-0 font-mono-tech text-[11px] tabular-nums text-[var(--muted-soft)] transition-colors duration-200 group-hover:text-[var(--accent-text)] sm:block">
+          {String(index + 1).padStart(2, '0')}
+        </span>
 
-          {/* Title + Editorial Index */}
-          <div className="mt-3 flex items-baseline justify-between gap-3">
-            <h3
-              dir="ltr"
-              className={`font-bold tracking-tight text-[#14171A] dark:text-[#F4F1EA] ${
-                featured ? 'text-2xl' : 'text-xl'
-              }`}
-            >
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <span className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[var(--accent-text)]">
               {project.name}
-              <span className="text-[#C2410C] dark:text-[#FF9E6D]">.</span>
-            </h3>
-            <span aria-hidden="true" className="font-mono-tech text-xs text-[#596066]/70 dark:text-[#A8AEB2]/70">
-              {String(globalIndex).padStart(2, '0')}
+            </span>
+            <span className="hidden font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[var(--muted-soft)] sm:inline">
+              {copy[project.category][lang]}
+            </span>
+            <span className="font-mono-tech text-[10px] tabular-nums text-[var(--muted)]">
+              {project.year}
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-[10px] text-[var(--muted)]">
+              <span
+                aria-hidden="true"
+                className={`h-1.5 w-1.5 rounded-full ${
+                  project.status === 'live' ? 'bg-emerald-500' : 'bg-[var(--border-strong)]'
+                }`}
+              />
+              {copy[STATUS_KEY[project.status]][lang]}
             </span>
           </div>
 
-          <p className="mt-2.5 text-sm leading-[1.75] text-[#596066] dark:text-[#A8AEB2]">
-            {project.summary[lang]}
-          </p>
-        </div>
+          <h3 className="mt-1 text-[16px] font-semibold leading-snug text-[var(--ink)] sm:text-[18px]">
+            {project.title[lang]}
+          </h3>
 
-        {/* Card Footer: Unboxed Stack + Case Study Action */}
-        <div className="relative z-10 mt-6 border-t border-[#E4E2DC]/80 pt-4 dark:border-[#262A2D]/80">
-          <p dir="ltr" className="truncate font-mono-tech text-[11px] text-[#596066] dark:text-[#A8AEB2]">
-            {project.stack.slice(0, featured ? 5 : 4).join(' · ')}
-          </p>
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+            <p className="line-clamp-2 min-w-0 flex-1 text-[12.5px] leading-relaxed text-[var(--muted)] sm:line-clamp-1 sm:text-[13px]">
+              {project.summary[lang]}
+            </p>
 
-          <div className="mt-3 flex items-center justify-between gap-3">
-            <button
-              type="button"
-              onClick={() => onSelectProject(project)}
-              className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-semibold text-[#14171A] transition-colors group-hover:text-[#C2410C] dark:text-[#F4F1EA] dark:group-hover:text-[#FF9E6D]"
-            >
-              <span>{copy.details[lang]}</span>
-              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
-            </button>
-
-            {project.url && (
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                dir="ltr"
-                className="inline-flex items-center gap-1 font-mono-tech text-[11px] text-[#596066] transition-colors hover:text-[#C2410C] dark:text-[#A8AEB2] dark:hover:text-[#FF9E6D]"
-              >
-                <span>{project.url.replace('https://', '')}</span>
-                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-              </a>
-            )}
+            <div dir="ltr" className="hidden shrink-0 flex-wrap gap-1.5 sm:flex">
+              {stack.slice(0, 2).map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-[var(--r-xs)] border border-[var(--border)] bg-[var(--surface)]/70 px-1.5 py-0.5 font-mono-tech text-[10px] text-[var(--muted)]"
+                >
+                  {tech}
+                </span>
+              ))}
+              {stack.slice(2, 4).map((tech) => (
+                <span
+                  key={tech}
+                  className="hidden rounded-[var(--r-xs)] border border-[var(--border)] bg-[var(--surface)]/70 px-1.5 py-0.5 font-mono-tech text-[10px] text-[var(--muted)] md:inline"
+                >
+                  {tech}
+                </span>
+              ))}
+              {stack.length > 4 && (
+                <span className="hidden px-1 py-0.5 font-mono-tech text-[10px] text-[var(--muted-soft)] md:inline">
+                  +{stack.length - 4}
+                </span>
+              )}
+            </div>
           </div>
         </div>
-      </SpotlightCard>
-    </motion.article>
+
+        <span
+          aria-hidden="true"
+          className="relative grid h-11 w-14 shrink-0 place-items-center overflow-hidden rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface-2)] sm:hidden"
+        >
+          <span
+            className="absolute inset-0 opacity-70"
+            style={{
+              background: 'radial-gradient(120% 120% at 20% 0%, var(--accent-wash), transparent 72%)',
+            }}
+          />
+          <CategoryIcon className="relative h-4 w-4 text-[var(--accent-text)]" strokeWidth={1.6} />
+        </span>
+
+        <span
+          aria-hidden="true"
+          className="hidden h-9 w-9 shrink-0 place-items-center rounded-full border border-[var(--border)] text-[var(--muted)] transition-all duration-200 group-hover:border-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-ink)] group-focus-within:border-[var(--accent)] sm:grid"
+        >
+          <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </span>
+      </div>
+
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-[var(--accent)] transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-x-100 rtl:origin-right"
+      />
+    </article>
   );
 }
 
@@ -141,156 +166,175 @@ export function WorkSection({
   onClearTech,
   onSelectProject,
 }: WorkSectionProps) {
-  const normalizedSearch = searchQuery.trim().toLowerCase();
+  const filters: Array<{ value: 'all' | ProjectCategory; label: string }> = [
+    { value: 'all', label: copy.all[lang] },
+    { value: 'saas', label: copy.saas[lang] },
+    { value: 'enterprise', label: copy.enterprise[lang] },
+    { value: 'ai', label: copy.ai[lang] },
+  ];
 
-  const visibleProjects = projects.filter((p) => {
-    const matchesCat = category === 'all' || p.category === category;
-    const matchesTech =
-      !activeTech ||
-      p.stack.some((s) => s.toLowerCase().includes(activeTech.toLowerCase()));
-    const matchesSearch =
-      !normalizedSearch ||
-      p.name.toLowerCase().includes(normalizedSearch) ||
-      p.summary[lang].toLowerCase().includes(normalizedSearch) ||
-      p.stack.some((s) => s.toLowerCase().includes(normalizedSearch));
-    return matchesCat && matchesTech && matchesSearch;
-  });
+  const visibleProjects = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    return projects.filter((project) => {
+      const matchesCategory = category === 'all' || project.category === category;
+      const matchesTech =
+        !activeTech || project.stack.some((s) => s.toLowerCase().includes(activeTech.toLowerCase()));
+      const haystack = [
+        project.name,
+        project.title[lang],
+        project.summary[lang],
+        project.stack.join(' '),
+      ]
+        .join(' ')
+        .toLowerCase();
+      const matchesQuery = query.length === 0 || haystack.includes(query);
+      return matchesCategory && matchesTech && matchesQuery;
+    });
+  }, [category, searchQuery, activeTech, lang]);
 
-  const isDefaultUnfilteredAll =
-    category === 'all' && !normalizedSearch && !activeTech && visibleProjects.length > 2;
-  const flagshipProjects = isDefaultUnfilteredAll ? visibleProjects.slice(0, 2) : [];
-  const secondaryProjects = isDefaultUnfilteredAll ? visibleProjects.slice(2) : visibleProjects;
+  const listRef = useRef<HTMLDivElement | null>(null);
+  const previewRef = useRef<HTMLDivElement | null>(null);
+  const moveRef = useRef<{ x: (value: number) => void; y: (value: number) => void } | null>(null);
+  const [hovered, setHovered] = useState<Project | null>(null);
+  const [canHover, setCanHover] = useState(false);
 
-  const categories: Array<'all' | ProjectCategory> = ['all', 'saas', 'enterprise', 'ai'];
+  useGSAP(
+    () => {
+      const media = gsap.matchMedia();
+      media.add(MOTION_OK, () => {
+        const rows = listRef.current?.querySelectorAll('article');
+        if (!rows || rows.length === 0) return;
+        gsap.fromTo(
+          rows,
+          { opacity: 0, y: 14 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
+            stagger: 0.04,
+            ease: 'power3.out',
+            overwrite: true,
+          },
+        );
+        ScrollTrigger.refresh();
+      });
+    },
+    { scope: listRef, dependencies: [category, activeTech] },
+  );
+
+  useGSAP(
+    () => {
+      const preview = previewRef.current;
+      if (!preview) return;
+      if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      setCanHover(true);
+      moveRef.current = {
+        x: gsap.quickTo(preview, 'x', { duration: 0.4, ease: 'power3' }),
+        y: gsap.quickTo(preview, 'y', { duration: 0.4, ease: 'power3' }),
+      };
+
+      return () => {
+        moveRef.current = null;
+      };
+    },
+    { scope: previewRef },
+  );
+
+  const handleRowMove = (event: ReactPointerEvent<HTMLElement>) => {
+    const move = moveRef.current;
+    if (!move) return;
+    const maxX = window.innerWidth - PREVIEW_WIDTH - 16;
+    const maxY = window.innerHeight - PREVIEW_HEIGHT - 16;
+    move.x(Math.max(16, Math.min(event.clientX + 28, maxX)));
+    move.y(Math.max(16, Math.min(event.clientY + 24, maxY)));
+  };
 
   return (
-    <section id="work" className="border-b border-[#E4E2DC] py-16 lg:py-24 dark:border-[#262A2D]">
-      <div className="mx-auto max-w-[1200px] px-6 lg:px-10">
-        {/* Section Heading */}
-        <Reveal>
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-6">
-              <p className="mb-3 text-xs font-semibold tracking-wide text-[#C2410C] dark:text-[#FF9E6D]">
-                {copy.selectedLabel[lang]}
-              </p>
-              <h2 className="text-3xl font-bold tracking-tight text-[#14171A] sm:text-4xl dark:text-[#F4F1EA]">
-                {copy.selectedTitle[lang]}
-              </h2>
-            </div>
-            <p className="text-sm leading-[1.85] text-[#596066] lg:col-span-6 dark:text-[#A8AEB2]">
-              {copy.selectedIntro[lang]}
+    <section id="work" className="section">
+      <div className="wrap">
+        <SectionHeader
+          label={copy.selectedLabel[lang]}
+          title={copy.selectedTitle[lang]}
+          intro={copy.selectedIntro[lang]}
+          aside={
+            <p className="font-mono-tech text-[11px] text-[var(--muted)]">
+              <span className="tabular-nums text-[var(--ink)]">
+                {String(visibleProjects.length).padStart(2, '0')}
+              </span>
+              <span className="mx-1.5 opacity-40">/</span>
+              <span className="tabular-nums">{String(projects.length).padStart(2, '0')}</span>
             </p>
+          }
+        />
+
+        <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:items-center sm:justify-between">
+          <div
+            role="group"
+            aria-label={copy.selectedLabel[lang]}
+            className="segmented no-scrollbar -mx-1 max-w-full overflow-x-auto px-1"
+          >
+            {filters.map((filter) => (
+              <button
+                key={filter.value}
+                type="button"
+                onClick={() => onChangeCategory(filter.value)}
+                aria-pressed={category === filter.value}
+                data-active={category === filter.value}
+                className="segmented__item shrink-0"
+              >
+                {category === filter.value && (
+                  <motion.span
+                    layoutId="work-filter-pill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    className="segmented__pill"
+                  />
+                )}
+                <span className="relative z-10">{filter.label}</span>
+              </button>
+            ))}
           </div>
-        </Reveal>
 
-        {/* Interactive Filter Toolbar & Search */}
-        <Reveal delay={0.05}>
-          <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div
-              role="group"
-              aria-label={copy.navWork[lang]}
-              className="inline-flex w-fit max-w-full flex-wrap items-center gap-1 rounded-xl border border-[#E4E2DC] bg-[#ECEAE3]/75 p-1 dark:border-[#262A2D] dark:bg-[#15181A]"
-            >
-              {categories.map((cat) => {
-                const count =
-                  cat === 'all'
-                    ? projects.length
-                    : projects.filter((p) => p.category === cat).length;
-                const isActive = category === cat;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => onChangeCategory(cat)}
-                    aria-pressed={isActive}
-                    className={`relative inline-flex items-center gap-2 whitespace-nowrap shrink-0 rounded-lg px-3.5 py-2 text-xs font-medium transition-colors duration-150 ${
-                      isActive
-                        ? 'text-[#14171A] dark:text-[#14110F]'
-                        : 'text-[#596066] hover:text-[#14171A] dark:text-[#A8AEB2] dark:hover:text-[#F4F1EA]'
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="work-filter-pill"
-                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                        className="absolute inset-0 rounded-lg bg-[#FFFFFF] shadow-xs dark:bg-[#FF9E6D]"
-                      />
-                    )}
-                    <span className="relative z-10">{copy[cat][lang]}</span>
-                    <span
-                      className={`relative z-10 tabular-nums text-[11px] ${
-                        isActive
-                          ? 'text-[#C2410C] dark:text-[#14110F]/80'
-                          : 'text-[#596066]/70 dark:text-[#A8AEB2]/70'
-                      }`}
-                    >
-                      {count}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Search Input */}
-            <div className="relative w-full sm:w-72">
-              <Search
-                className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#596066] dark:text-[#A8AEB2]"
-                aria-hidden="true"
-              />
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={(e) => onChangeSearch(e.target.value)}
-                placeholder={copy.searchPlaceholder[lang]}
-                aria-label={copy.searchPlaceholder[lang]}
-                className="h-10 w-full rounded-xl border border-[#E4E2DC] bg-[#FFFFFF] pe-9 ps-9 text-xs text-[#14171A] placeholder:text-[#596066]/70 transition-colors focus:border-[#C2410C] focus:outline-none dark:border-[#262A2D] dark:bg-[#15181A] dark:text-[#F4F1EA] dark:placeholder:text-[#A8AEB2]/60 dark:focus:border-[#FF9E6D]"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => onChangeSearch('')}
-                  aria-label={copy.clearFilter[lang]}
-                  className="absolute end-2.5 top-1/2 -translate-y-1/2 text-[#596066] hover:text-[#14171A] dark:text-[#A8AEB2] dark:hover:text-[#F4F1EA]"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              )}
-            </div>
-          </div>
-        </Reveal>
-
-        {/* Active Tech Filter Banner */}
-        <AnimatePresence>
-          {activeTech && (
-            <motion.div
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.18 }}
-              className="mt-4 flex items-center justify-between rounded-xl border border-[#E4E2DC] bg-[#FFFFFF] px-4 py-2.5 text-xs dark:border-[#262A2D] dark:bg-[#15181A]"
-            >
-              <p className="text-[#596066] dark:text-[#A8AEB2]">
-                {copy.filteredByTech[lang]}{' '}
-                <strong dir="ltr" className="font-mono-tech text-[#14171A] dark:text-[#FF9E6D]">
-                  {activeTech}
-                </strong>
-              </p>
+          <div className="relative w-full sm:max-w-xs">
+            <Search
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 start-3 my-auto h-4 w-4 text-[var(--muted)]"
+            />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(event) => onChangeSearch(event.target.value)}
+              placeholder={copy.searchPlaceholder[lang]}
+              aria-label={copy.searchPlaceholder[lang]}
+              className="field pe-9"
+            />
+            {searchQuery && (
               <button
                 type="button"
-                onClick={onClearTech}
-                className="inline-flex items-center gap-1 font-medium text-[#C2410C] hover:underline dark:text-[#FF9E6D]"
+                onClick={() => onChangeSearch('')}
+                aria-label={copy.clearFilter[lang]}
+                className="absolute inset-y-0 end-1.5 my-auto grid h-8 w-8 place-items-center rounded-[var(--r-sm)] text-[var(--muted)] transition-colors hover:text-[var(--ink)]"
               >
-                <X className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{copy.clearFilter[lang]}</span>
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
+            )}
+          </div>
+        </div>
 
-        {/* Projects Grid */}
+        {activeTech && (
+          <div className="mt-4 flex flex-wrap items-center gap-2 text-[11px] text-[var(--muted)]">
+            <span>{copy.filteredByTech[lang]}</span>
+            <button type="button" onClick={onClearTech} className="chip">
+              <span dir="ltr">{activeTech}</span>
+              <X className="h-3 w-3" aria-hidden="true" />
+            </button>
+          </div>
+        )}
+
         {visibleProjects.length === 0 ? (
-          <div className="mt-10 rounded-2xl border border-[#E4E2DC] bg-[#FFFFFF] p-10 text-center dark:border-[#262A2D] dark:bg-[#15181A]">
-            <p className="text-sm text-[#596066] dark:text-[#A8AEB2]">{copy.noProjectsFound[lang]}</p>
+          <div className="card mt-8 flex flex-col items-center gap-3 px-6 py-16 text-center">
+            <p className="text-sm text-[var(--muted)]">{copy.noProjectsFound[lang]}</p>
             <button
               type="button"
               onClick={() => {
@@ -298,41 +342,57 @@ export function WorkSection({
                 onChangeSearch('');
                 onClearTech();
               }}
-              className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-[#14171A] px-4 py-2 text-xs font-medium text-white dark:bg-[#FF9E6D] dark:text-[#14110F]"
+              className="btn btn-secondary btn-sm"
             >
-              <span>{copy.clearFilter[lang]}</span>
+              {copy.clearFilter[lang]}
             </button>
           </div>
         ) : (
-          <div className="mt-8 space-y-6">
-            {flagshipProjects.length > 0 && (
-              <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-                {flagshipProjects.map((project) => (
-                  <ProjectCard
-                    key={project.slug}
-                    project={project}
-                    lang={lang}
-                    featured
-                    onSelectProject={onSelectProject}
-                  />
-                ))}
-              </div>
-            )}
-
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              <AnimatePresence mode="popLayout">
-                {secondaryProjects.map((project) => (
-                  <ProjectCard
-                    key={project.slug}
-                    project={project}
-                    lang={lang}
-                    onSelectProject={onSelectProject}
-                  />
-                ))}
-              </AnimatePresence>
-            </div>
+          <div ref={listRef} className="mt-7 border-b border-[var(--border)] sm:mt-9">
+            {visibleProjects.map((project, index) => (
+              <ProjectRow
+                key={project.slug}
+                project={project}
+                index={index}
+                lang={lang}
+                onHover={() => {
+                  if (canHover) setHovered(project);
+                }}
+                onLeave={() =>
+                  setHovered((current) => (current?.slug === project.slug ? null : current))
+                }
+                onMove={handleRowMove}
+                onSelect={() => onSelectProject(project)}
+              />
+            ))}
           </div>
         )}
+      </div>
+
+      <div
+        ref={previewRef}
+        aria-hidden="true"
+        className={`pointer-events-none fixed left-0 top-0 z-30 ${canHover ? 'hidden lg:block' : 'hidden'}`}
+      >
+        <div
+          className={`w-[320px] transition-[opacity,transform] duration-200 ease-[var(--ease-out)] ${
+            hovered ? 'scale-100 opacity-100' : 'scale-95 opacity-0'
+          }`}
+        >
+          {hovered && (
+            <div className="rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] p-1.5 shadow-[var(--shadow-2)]">
+              <ProjectVisual slug={hovered.slug} />
+              <div className="flex items-center justify-between px-1.5 pb-0.5 pt-2">
+                <span className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[var(--accent-text)]">
+                  {hovered.name}
+                </span>
+                <span className="font-mono-tech text-[10px] tabular-nums text-[var(--muted)]">
+                  {hovered.year}
+                </span>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );

@@ -3,6 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0D0F10" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)" />
     <title>Ramin Hamehpour — Frontend &amp; Full-Stack Engineer</title>
     <meta
       name="description"
@@ -23,8 +26,23 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var root = document.documentElement;
+          var theme = localStorage.getItem('portfolio_theme');
+          if (theme === 'light') root.classList.remove('dark');
+          else if (theme === 'dark') root.classList.add('dark');
+          var lang = localStorage.getItem('portfolio_lang');
+          if (lang === 'fa' || lang === 'en' || lang === 'ja') {
+            root.lang = lang;
+            root.dir = lang === 'fa' ? 'rtl' : 'ltr';
+          }
+        } catch (error) {}
+      })();
+    </script>
   </head>
-  <body class="bg-[#F7F6F2] text-[#14171A] dark:bg-[#0D0F10] dark:text-[#F4F1EA] antialiased selection:bg-[#C2410C]/20 dark:selection:bg-[#FF9E6D]/25">
+  <body class="bg-[var(--bg)] text-[var(--ink)] antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

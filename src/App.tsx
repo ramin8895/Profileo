@@ -1,14 +1,18 @@
 import { useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { AnimatePresence, MotionConfig } from 'motion/react';
 import { AboutSection } from './components/AboutSection';
 import { ContactFooter } from './components/ContactFooter';
 import { ExperienceSection } from './components/ExperienceSection';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { CustomCursor, GrainOverlay, PageIntro } from './components/motion-primitives';
 import { ProjectCaseStudyModal } from './components/ProjectCaseStudyModal';
 import { RemoteSection } from './components/RemoteSection';
 import { ResearchReaderModal } from './components/ResearchReaderModal';
 import { ResearchSection } from './components/ResearchSection';
+import { ScrollTopButton } from './components/ScrollTopButton';
+import { ScrollFX } from './components/ScrollFX';
 import { TechMarquee } from './components/TechMarquee';
 import { WorkSection } from './components/WorkSection';
 import { copy, locales, type Locale } from './data/content';
@@ -125,24 +129,54 @@ export default function App() {
     }
   };
 
+  const handleToggleTheme = (point?: { x: number; y: number }) => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const doc = document as Document & {
+      startViewTransition?: (callback: () => void) => unknown;
+    };
+
+    if (!doc.startViewTransition || prefersReduced) {
+      setTheme(next);
+      return;
+    }
+
+    document.documentElement.style.setProperty('--theme-x', `${point?.x ?? window.innerWidth - 72}px`);
+    document.documentElement.style.setProperty('--theme-y', `${point?.y ?? 64}px`);
+
+    doc.startViewTransition(() => {
+      flushSync(() => setTheme(next));
+    });
+  };
+
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#F7F6F2] text-[#14171A] transition-colors duration-150 dark:bg-[#0D0F10] dark:text-[#F4F1EA]">
+      <div className="min-h-dvh bg-[var(--bg)] text-[var(--ink)]">
+        <PageIntro />
+        <GrainOverlay />
+        <CustomCursor />
+        <ScrollFX />
+
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#C2410C] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white dark:focus:bg-[#FF9E6D] dark:focus:text-[#14110F]"
+          className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--accent-ink)]"
         >
           {copy.skip[lang]}
         </a>
 
-        <Header lang={lang} />
+        <Header
+          lang={lang}
+          theme={theme}
+          onChangeLang={setLang}
+          onToggleTheme={handleToggleTheme}
+        />
 
         <main id="main">
           <Hero
             lang={lang}
             onChangeLang={setLang}
             theme={theme}
-            onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+            onToggleTheme={handleToggleTheme}
           />
 
           <TechMarquee />
@@ -168,6 +202,8 @@ export default function App() {
         </main>
 
         <ContactFooter lang={lang} />
+
+        <ScrollTopButton label={lang === 'fa' ? 'بازگشت به بالا' : lang === 'ja' ? 'トップへ戻る' : 'Back to top'} />
 
         <AnimatePresence>
           {selectedProject && (

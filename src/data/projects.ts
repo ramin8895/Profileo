@@ -26,7 +26,7 @@ export interface Project {
 }
 
 const personal = tr('محصول شخصی', 'Personal product', '個人プロダクト');
-const company = tr('پروژه شرکتی · رایان افزار پارسیان', 'Company · Rayan Afzar Parsian', '企業案件・Rayan Afzar Parsian');
+const company = tr('پروژه شرکتی، رایان افزار پارسیان', 'Company, Rayan Afzar Parsian', '企業案件・Rayan Afzar Parsian');
 const solo = tr('طراحی و توسعه مستقل فول‌استک', 'Independent full-stack development', '設計・フルスタック開発（個人）');
 const fullstack = tr('توسعه‌دهنده فول‌استک', 'Full-stack developer', 'フルスタック開発');
 
@@ -192,7 +192,7 @@ export const projects: Project[] = [
     category: 'enterprise',
     year: '2025',
     status: 'delivered',
-    type: tr('همکاری تیمی · پروژه خارجی', 'Team collaboration · External project', 'チーム開発・外部案件'),
+    type: tr('همکاری تیمی، پروژه خارجی', 'Team collaboration, external project', 'チーム開発・外部案件'),
     role: tr('توسعه‌دهنده فرانت‌اند', 'Frontend developer', 'フロントエンド開発'),
     accentTone: 'indigo',
     title: tr('پیچیدگی زنجیره تأمین، ساده‌تر.', 'Complex supply. Clear interfaces.', '複雑な流通に、明快なUIを。'),

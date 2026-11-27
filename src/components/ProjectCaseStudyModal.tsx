@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, Link2, X } from '
 import { copy, type Locale } from '../data/content';
 import { projects, type Project } from '../data/projects';
 import { researchPapers, type ResearchPaper } from '../data/research';
+import { useFocusTrap } from '../lib/motion-hooks';
 import { ProjectVisual } from './ProjectVisual';
 
 interface ProjectCaseStudyModalProps {
@@ -36,6 +37,8 @@ export function ProjectCaseStudyModal({
     };
   }, [project, onClose]);
 
+  const panelRef = useFocusTrap(Boolean(project));
+
   if (!project) return null;
 
   const currentIdx = projects.findIndex((p) => p.slug === project.slug);
@@ -64,9 +67,9 @@ export function ProjectCaseStudyModal({
   ];
 
   const sections = [
-    { index: '01.', title: copy.overview[lang], body: project.overview[lang] },
-    { index: '02.', title: copy.challenge[lang], body: project.challenge[lang] },
-    { index: '03.', title: copy.approach[lang], body: project.approach[lang] },
+    { id: 'overview', title: copy.overview[lang], body: project.overview[lang] },
+    { id: 'challenge', title: copy.challenge[lang], body: project.challenge[lang] },
+    { id: 'approach', title: copy.approach[lang], body: project.approach[lang] },
   ];
 
   return (
@@ -78,18 +81,20 @@ export function ProjectCaseStudyModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="case-study-title"
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/70 p-4 backdrop-blur-xs sm:p-6 lg:p-10"
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto overscroll-contain bg-black/70 p-4 backdrop-blur-xs sm:p-6 lg:p-10"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <motion.div
+        ref={panelRef}
+        tabIndex={-1}
         key={project.slug}
         initial={{ opacity: 0, y: 14, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 8, scale: 0.985 }}
         transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-        className="my-auto w-full max-w-4xl rounded-2xl border border-[#E4E2DC] bg-[#F7F6F2] p-6 shadow-2xl sm:p-8 lg:p-10 dark:border-[#262A2D] dark:bg-[#121416]"
+        className="my-auto w-full max-w-4xl rounded-2xl border border-[#E4E2DC] bg-[#F7F6F2] p-6 shadow-2xl outline-none sm:p-8 lg:p-10 dark:border-[#262A2D] dark:bg-[#121416]"
       >
         {/* Top Bar */}
         <div className="flex items-center justify-between gap-4 border-b border-[#E4E2DC] pb-4 dark:border-[#262A2D]">
@@ -135,8 +140,9 @@ export function ProjectCaseStudyModal({
         {/* Heading */}
         <div className="mt-6 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-medium text-[#C2410C] dark:text-[#FF9E6D]">
-              {copy[project.category][lang]} · <span dir="ltr">{project.year}</span>
+            <p className="flex items-center gap-2 text-xs font-medium text-[#C2410C] dark:text-[#FF9E6D]">
+              <span>{copy[project.category][lang]}</span>
+              <span dir="ltr" className="text-[#596066] dark:text-[#A8AEB2]">{project.year}</span>
             </p>
             <h2
               id="case-study-title"
@@ -212,11 +218,8 @@ export function ProjectCaseStudyModal({
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-8">
             {sections.map((sec) => (
-              <section key={sec.index}>
+              <section key={sec.id}>
                 <h3 className="text-base font-bold text-[#14171A] dark:text-[#F4F1EA]">
-                  <span className="me-2 font-mono-tech text-xs text-[#C2410C] dark:text-[#FF9E6D]">
-                    {sec.index}
-                  </span>
                   {sec.title}
                 </h3>
                 <p className="mt-2 text-sm leading-[1.85] text-[#596066] dark:text-[#A8AEB2]">
@@ -228,9 +231,6 @@ export function ProjectCaseStudyModal({
             {/* Key Capabilities */}
             <section>
               <h3 className="text-base font-bold text-[#14171A] dark:text-[#F4F1EA]">
-                <span className="me-2 font-mono-tech text-xs text-[#C2410C] dark:text-[#FF9E6D]">
-                  04.
-                </span>
                 {copy.features[lang]}
               </h3>
               <ul className="mt-3 space-y-2.5">
@@ -257,7 +257,7 @@ export function ProjectCaseStudyModal({
                 {copy.technologies[lang]}
               </h3>
               <p dir="ltr" className="mt-3 font-mono-tech text-xs leading-7 text-[#14171A] dark:text-[#F4F1EA]">
-                {project.stack.join(' · ')}
+                {project.stack.join(', ')}
               </p>
             </div>
 

@@ -37,7 +37,7 @@ export const copy = {
   themeDark: tr('تیره', 'Dark', 'ダーク'),
 
   // Hero
-  eyebrow: tr('آماده همکاری ریموت · تهران (UTC+3:30)', 'Open to remote roles · Tehran (UTC+3:30)', 'リモート勤務募集中 · テヘラン (UTC+3:30)'),
+  eyebrow: tr('آماده همکاری ریموت، تهران (UTC+3:30)', 'Open to remote roles, Tehran (UTC+3:30)', 'リモート勤務募集中、テヘラン (UTC+3:30)'),
   greeting: tr('سلام، من رامین حمه‌پور هستم', 'Hello, I’m Ramin Hamehpour', 'こんにちは、ラミン・ハメプールです'),
   hero1: tr('از طراحی تا انتشار،', 'From design to production,', '設計から公開まで、'),
   hero2: tr('محصول را تا انتها می‌رسانم.', 'I ship complete products.', '一貫して届けるエンジニア。'),
@@ -55,10 +55,10 @@ export const copy = {
 
   // Profile Card
   cardRole: tr('تخصص', 'Role', '職種'),
-  cardRoleV: tr('فرانت‌اند · فول‌استک', 'Frontend · Full-Stack', 'フロントエンド・フルスタック'),
+  cardRoleV: tr('فرانت‌اند و فول‌استک', 'Frontend & Full-Stack', 'フロントエンド・フルスタック'),
   cardStack: tr('فناوری‌های اصلی', 'Core stack', '主な技術'),
   cardBase: tr('موقعیت و زمان', 'Location', '拠点'),
-  cardBaseV: tr('تهران · UTC+3:30', 'Tehran · UTC+3:30', 'テヘラン · UTC+3:30'),
+  cardBaseV: tr('تهران، UTC+3:30', 'Tehran, UTC+3:30', 'テヘラン、UTC+3:30'),
   cardLang: tr('زبان‌ها', 'Languages', '言語'),
   cardLangV: tr('کردی، فارسی، انگلیسی', 'Kurdish, Persian, English', 'クルド語・ペルシャ語・英語'),
   cardOpen: tr('هدف همکاری', 'Focus', '希望'),
@@ -72,7 +72,7 @@ export const copy = {
   stat4: tr('مقاله کنفرانس منتشرشده', 'Published conference papers', '発表済み学術論文'),
 
   // Work section
-  selectedLabel: tr('۰۱. پروژه‌های منتخب', '01. Selected Work', '01. 制作実績'),
+  selectedLabel: tr('پروژه‌های منتخب', 'Selected Work', '制作実績'),
   selectedTitle: tr('ایده‌ها، در عمل.', 'Real problems. Shipped software.', '課題を、動くプロダクトへ。'),
   selectedIntro: tr(
     'از فروشگاه‌ساز چندمستاجری و اپلیکیشن نوبت‌دهی تا نرم‌افزارهای سازمانی و بینایی ماشین. با جست‌وجو یا انتخاب فناوری، پروژه‌ها را بررسی کنید.',
@@ -111,7 +111,7 @@ export const copy = {
   relatedPaper: tr('پژوهش مرتبط با این سامانه', 'Related published research', '関連する発表論文'),
 
   // Research section
-  researchLabel: tr('۰۲. پژوهش‌ها و مقالات علمی', '02. Published Research', '02. 研究・発表論文'),
+  researchLabel: tr('پژوهش‌ها و مقالات علمی', 'Published Research', '研究・発表論文'),
   researchTitle: tr('از پیاده‌سازی صنعتی تا مقاله علمی.', 'From production systems to peer-reviewed papers.', '実務の知見を、学術論文へ。'),
   researchIntro: tr(
     'دو مقاله پذیرفته‌شده و منتشرشده در یازدهمین کنفرانس بین‌المللی ترکیبیات، رمزنگاری، علوم کامپیوتر و محاسبات (دانشگاه علم و صنعت ایران) در حوزه‌های بینایی ماشین و یادگیری عمیق.',
@@ -120,7 +120,7 @@ export const copy = {
   ),
 
   // About section
-  aboutLabel: tr('۰۳. درباره من و ابزارها', '03. About & Toolkit', '03. 私について・技術スタック'),
+  aboutLabel: tr('درباره من و ابزارها', 'About & Toolkit', '私について・技術スタック'),
   aboutTitle: tr('کنجکاو برای ساختن.\nدقیق در اجرا.', 'Curious by nature.\nThoughtful by design.', '好奇心を原動力に。\n細部まで、丁寧に。'),
   aboutBody: tr(
     'من رامین حمه‌پورم؛ مهندس نرم‌افزاری که از پیوند طراحی دقیق رابط کاربری و مهندسی بک‌اند لذت می‌برد. تمرکز اصلی من فرانت‌اند است، اما تجربه پیاده‌سازی سرور، پایگاه داده و بینایی ماشین کمک می‌کند محصول را یکپارچه ببینم و بسازم.',
@@ -132,7 +132,7 @@ export const copy = {
     'From shared design tokens and RTL interfaces for NexCart and Calendro to enterprise C# / Blazor suites and deep learning research, technology is how I turn real operational problems into dependable tools.',
     'NexCartやCalendroのデザインシステム・RTL画面から、C# / Blazorの業務システム、深層学習の研究まで、現場の課題を解決する実用的なソフトウェアを作っています。'
   ),
-  spoken: tr('زبان‌ها: کردی (مادری) · فارسی (مسلط) · انگلیسی (حرفه‌ای)', 'Languages: Kurdish (Native) · Persian (Fluent) · English (Proficient)', '言語: クルド語（母語） · ペルシャ語（流暢） · 英語（ビジネスレベル）'),
+  spoken: tr('زبان‌ها: کردی (مادری)، فارسی (مسلط)، انگلیسی (حرفه‌ای)', 'Languages: Kurdish (native), Persian (fluent), English (proficient)', '言語: クルド語（母語）・ペルシャ語（流暢）・英語（ビジネスレベル）'),
   stackTitle: tr('ابزارها و فناوری‌ها', 'Toolkit & Proof', '技術スタック（クリックで実績を表示）'),
   stackHint: tr('روی هر فناوری کلیک کنید تا پروژه‌های مرتبط نمایش داده شوند.', 'Click any technology below to filter matching projects.', '技術名をクリックすると該当プロジェクトを表示します。'),
   frontend: tr('فرانت‌اند و موبایل', 'Frontend & Mobile', 'フロントエンド・モバイル'),
@@ -140,7 +140,7 @@ export const copy = {
   aiTools: tr('هوش مصنوعی و زیرساخت', 'AI & Infrastructure', 'AI・インフラ'),
 
   // Experience section
-  experienceLabel: tr('۰۴. مسیر حرفه‌ای و تحصیلات', '04. Experience & Education', '04. 職歴・学歴'),
+  experienceLabel: tr('مسیر حرفه‌ای و تحصیلات', 'Experience & Education', '職歴・学歴'),
   experienceTitle: tr('تجربه‌ای که به کد تبدیل شد.', 'Experience, put to work.', '実務で磨いた実装力。'),
   job: tr('توسعه‌دهنده اصلی فول‌استک', 'Lead Full-Stack Developer', '主担当フルスタック開発者'),
   company: tr('رایان افزار پارسیان', 'Rayan Afzar Parsian', 'Rayan Afzar Parsian'),
@@ -156,17 +156,17 @@ export const copy = {
   indTitle: tr('بنیان‌گذار و توسعه‌دهنده محصولات مستقل', 'Independent Product Builder', '個人プロダクト開発'),
   indDate: tr('۲۰۲۶', '2026', '2026年'),
   indBody: tr('طراحی، توسعه و استقرار NexCart و Calendro (SaaS عملیاتی)، Smart Parking (مستقر در پارکینگ واقعی) و Semantic Search.', 'Designed, built, and deployed NexCart & Calendro (production SaaS), Smart Parking (live open-air deployment), and Semantic Search.', 'NexCart・Calendro（稼働中SaaS）、Smart Parking（実駐車場で稼働）、Semantic Searchを設計・開発・公開。'),
-  b2bTitle: tr('توسعه‌دهنده فرانت‌اند · پلتفرم توزیع B2B', 'Frontend Developer · B2B Distribution Platform', 'フロントエンド開発 · B2B流通プラットフォーム'),
-  b2bDate: tr('۲۰۲۵ · پروژه تیمی یک‌ساله', '2025 · Year-long team project', '2025年 · 約1年のチーム開発'),
+  b2bTitle: tr('توسعه‌دهنده فرانت‌اند، پلتفرم توزیع B2B', 'Frontend Developer, B2B Distribution Platform', 'フロントエンド開発・B2B流通プラットフォーム'),
+  b2bDate: tr('۲۰۲۵، پروژه تیمی یک‌ساله', '2025, year-long team project', '2025年・約1年のチーム開発'),
   b2bBody: tr('توسعه رابط کاربری با Next.js و Ant Design و یکپارچه‌سازی داده‌های REST API در همکاری مستمر با تیم بک‌اند.', 'Developed supply-chain interfaces using Next.js and Ant Design, integrating complex REST APIs with the backend team.', 'Next.jsとAnt Designによる画面開発およびREST API連携をバックエンドチームと協働で担当。'),
   education: tr('کارشناسی مهندسی کامپیوتر', 'B.Sc. Computer Engineering', 'コンピュータ工学 学士課程'),
   university: tr('دانشگاه آزاد اسلامی واحد مهاباد', 'Islamic Azad University of Mahabad', 'イスラーム自由大学 マハーバード校'),
-  studying: tr('۲۰۲۳ — اکنون · هم‌نویسنده دو مقاله کنفرانس', '2023 — Present · Co-author of two conference papers', '2023年 — 現在・国際会議論文2編共著'),
+  studying: tr('۲۰۲۳ — اکنون، هم‌نویسنده دو مقاله کنفرانس', '2023 — Present, co-author of two conference papers', '2023年 — 現在・国際会議論文2編共著'),
   certification: tr('گواهی توسعه فرانت‌اند (Meta)', 'Introduction to Front-End Development', 'フロントエンド開発入門'),
-  certDetail: tr('Coursera · آوریل ۲۰۲۳', 'Coursera · April 2023', 'Coursera · 2023年4月'),
+  certDetail: tr('Coursera، آوریل ۲۰۲۳', 'Coursera, April 2023', 'Coursera、2023年4月'),
 
   // Remote section
-  remoteLabel: tr('۰۵. آمادگی همکاری ریموت', '05. Remote Readiness', '05. リモート勤務体制'),
+  remoteLabel: tr('آمادگی همکاری ریموت', 'Remote Readiness', 'リモート勤務体制'),
   remoteTitle: tr('آماده همکاری ریموت\nبا تیم‌های بین‌المللی و ژاپنی.', 'Built for async clarity\nand live overlap with Tokyo.', '日本のチームとも、\n円滑に協働できるリモート体制。'),
   remoteIntro: tr('در تهران زندگی می‌کنم و نرم‌افزارهای عملیاتی را به‌صورت مستقل و مسئولانه می‌سازم. وضعیت لحظه‌ای هم‌پوشانی زمانی و جزئیات همکاری:', 'Based in Tehran with full ownership of production systems. Live time-zone overlap and practical remote details:', 'テヘランを拠点に本番システムを自律運用しています。時差の重なりと実務上のポイントは次のとおりです。'),
   tzTitle: tr('ساعت زنده و هم‌پوشانی با توکیو', 'Live Clocks & JST Overlap', '現地時刻と東京との重複時間'),
@@ -183,13 +183,13 @@ export const copy = {
   langBody: tr('کردی (زبان مادری)، فارسی (مسلط)، انگلیسی (حرفه‌ای برای مستندات فنی، کدریویو و جلسات روزانه).', 'Kurdish (Native), Persian (Fluent), English (Proficient for technical specs, PR reviews, and daily syncs).', 'クルド語（母語）、ペルシャ語（流暢）、英語（技術仕様書・コードレビュー・会議対応可能）。'),
 
   // Contact & Footer
-  contactLabel: tr('۰۶. قدم بعدی', '06. Contact', '06. お問い合わせ'),
+  contactLabel: tr('قدم بعدی', 'Contact', 'お問い合わせ'),
   contactTitle: tr('آماده همکاری و پروژه‌های تازه.\nبیایید صحبت کنیم.', 'Open to remote roles.\nLet’s build something solid.', 'リモート勤務・協業のご相談、\nお待ちしています。'),
   contactBody: tr('اگر تیم شما به توسعه‌دهنده فرانت‌اندی نیاز دارد که معماری محصول، بک‌اند و استانداردهای کیفی را هم درک کند، خوشحال می‌شوم گفت‌وگو کنیم.', 'If your team is looking for a frontend engineer with full-stack depth and strong product ownership, I’d love to hear from you.', 'フロントエンド設計からバックエンド・本番運用まで見渡せるエンジニアをお探しでしたら、ぜひご連絡ください。'),
   sendEmail: tr('ارسال ایمیل مستقیم', 'Send an email', 'メールを送る'),
-  docEn: tr('رزومه انگلیسی (PDF)', 'Résumé · English (PDF)', '英語の履歴書（PDF）'),
-  docJa: tr('رزومه ژاپنی — شوکوموکِیرکیشو (PDF)', 'Japanese Career History · 職務経歴書 (PDF)', '職務経歴書・日本語（PDF）'),
+  docEn: tr('رزومه انگلیسی (PDF)', 'Résumé, English (PDF)', '英語の履歴書（PDF）'),
+  docJa: tr('رزومه ژاپنی — شوکوموکِیرکیشو (PDF)', 'Japanese Career History, 職務経歴書 (PDF)', '職務経歴書・日本語（PDF）'),
   docJaShort: tr('شوکوموکِیرکیشو (PDF)', '職務経歴書 (JA)', '職務経歴書 (PDF)'),
   backTop: tr('بازگشت به بالا', 'Back to top', 'トップに戻る'),
-  footerNote: tr('رامین حمه‌پور · مهندسی فرانت‌اند و پژوهش', 'Ramin Hamehpour · Frontend Engineering & Research', 'ラミン・ハメプール · フロントエンド開発と研究'),
+  footerNote: tr('رامین حمه‌پور، مهندسی فرانت‌اند و پژوهش', 'Ramin Hamehpour, Frontend Engineering & Research', 'ラミン・ハメプール、フロントエンド開発と研究'),
 };

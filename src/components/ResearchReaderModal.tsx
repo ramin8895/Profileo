@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { ArrowRight, Check, Copy, Download, ExternalLink, FileText, Layers, Link2, Table2, X } from 'lucide-react';
 import { copy, type Locale } from '../data/content';
 import type { ResearchPaper } from '../data/research';
+import { useFocusTrap } from '../lib/motion-hooks';
 
 interface ResearchReaderModalProps {
   paper: ResearchPaper | null;
@@ -33,6 +34,8 @@ export function ResearchReaderModal({ paper, lang, onClose }: ResearchReaderModa
       document.body.style.overflow = '';
     };
   }, [paper, onClose]);
+
+  const panelRef = useFocusTrap(Boolean(paper));
 
   if (!paper) return null;
 
@@ -80,26 +83,27 @@ export function ResearchReaderModal({ paper, lang, onClose }: ResearchReaderModa
       role="dialog"
       aria-modal="true"
       aria-labelledby="research-modal-title"
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/75 p-4 backdrop-blur-xs sm:p-6 lg:p-10"
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto overscroll-contain bg-black/75 p-4 backdrop-blur-xs sm:p-6 lg:p-10"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <motion.div
+        ref={panelRef}
+        tabIndex={-1}
         key={paper.id}
         initial={{ opacity: 0, y: 14, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 8, scale: 0.985 }}
         transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-        className="my-auto w-full max-w-5xl rounded-2xl border border-[#E4E2DC] bg-[#F7F6F2] p-6 shadow-2xl sm:p-8 dark:border-[#262A2D] dark:bg-[#121416]"
+        className="my-auto w-full max-w-5xl rounded-2xl border border-[#E4E2DC] bg-[#F7F6F2] p-6 shadow-2xl outline-none sm:p-8 dark:border-[#262A2D] dark:bg-[#121416]"
       >
         {/* Header Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E4E2DC] pb-4 dark:border-[#262A2D]">
-          <div className="text-xs text-[#596066] dark:text-[#A8AEB2]">
+          <div className="flex items-center gap-2 text-xs text-[#596066] dark:text-[#A8AEB2]">
             <span className="font-semibold text-[#C2410C] dark:text-[#FF9E6D]">
               {paper.conferenceShort}
             </span>
-            <span aria-hidden="true" className="mx-2">·</span>
             <span>{paper.format[lang]}</span>
           </div>
 

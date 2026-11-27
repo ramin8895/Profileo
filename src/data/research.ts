@@ -44,7 +44,7 @@ export const researchPapers: ResearchPaper[] = [
       '11th International Conference on Combinatorics, Cryptography, Computer Science and Computing (i4c.iust.ac.ir)',
       '第11回 組合せ論・暗号・計算機科学国際会議（i4c.iust.ac.ir）'
     ),
-    conferenceShort: 'i4c.iust.ac.ir · 2026',
+    conferenceShort: 'i4c.iust.ac.ir, 2026',
     file: '/research/medical-image-deep-learning.pdf',
     downloadName: 'ramin-hamehpour-medical-image-deep-learning.pdf',
     coverImage: '/src/assets/images/research_medical_imaging_1794819718229.jpg',
@@ -55,8 +55,8 @@ export const researchPapers: ResearchPaper[] = [
       'MRI脳画像の領域分割とMarching Cubesによる3Dメッシュ化の可視化図'
     ),
     pages: 14,
-    format: tr('مقاله کنفرانس · فارسی · PDF', 'Conference Paper · Persian · PDF', '国際会議論文 · ペルシャ語 · PDF'),
-    label: tr('مقاله جدید · بینایی ماشین و یادگیری عمیق پزشکی', 'NEW PUBLICATION · MEDICAL IMAGING & DEEP LEARNING', '新着論文 · 医用画像解析と深層学習'),
+    format: tr('مقاله کنفرانس، فارسی، PDF', 'Conference paper, Persian, PDF', '国際会議論文・ペルシャ語・PDF'),
+    label: tr('مقاله جدید، بینایی ماشین و یادگیری عمیق پزشکی', 'New publication, medical imaging & deep learning', '新着論文、医用画像解析と深層学習'),
     title: tr(
       'کاربرد یادگیری عمیق در تحلیل تصاویر پزشکی برای کمک به تشخیص بیماری‌ها',
       'Applications of Deep Learning in Medical Image Analysis to Aid Disease Diagnosis',
@@ -148,7 +148,7 @@ export const researchPapers: ResearchPaper[] = [
       '11th International Conference on Combinatorics, Cryptography, Computer Science and Computing (i4c.iust.ac.ir)',
       '第11回 組合せ論・暗号・計算機科学国際会議（i4c.iust.ac.ir）'
     ),
-    conferenceShort: 'i4c.iust.ac.ir · 2026',
+    conferenceShort: 'i4c.iust.ac.ir, 2026',
     file: '/research/multinational-anpr.pdf',
     downloadName: 'ramin-hamehpour-multinational-anpr.pdf',
     coverImage: '/research/multinational-anpr-cover.webp',
@@ -158,8 +158,8 @@ export const researchPapers: ResearchPaper[] = [
       '多国籍ナンバープレート認識に関する論文の最初のページ'
     ),
     pages: 10,
-    format: tr('مقاله کنفرانس · فارسی · PDF', 'Conference Paper · Persian · PDF', '国際会議論文 · ペルシャ語 · PDF'),
-    label: tr('مقاله منتشرشده · معماری سامانه پلاک‌خوانی', 'PUBLISHED PAPER · REAL-TIME COMPUTER VISION', '発表論文 · リアルタイム画像認識'),
+    format: tr('مقاله کنفرانس، فارسی، PDF', 'Conference paper, Persian, PDF', '国際会議論文・ペルシャ語・PDF'),
+    label: tr('مقاله منتشرشده، معماری سامانه پلاک‌خوانی', 'Published paper, real-time computer vision', '発表論文、リアルタイム画像認識'),
     title: tr(
       'طراحی یک سامانه پردازش تصویر هوشمند برای مدیریت پارکینگ مبتنی بر بازشناسی خودکار پلاک خودرو با پشتیبانی چندملیتی',
       'Designing an Intelligent Image Processing System for Parking Management with Multinational Automatic License Plate Recognition',
